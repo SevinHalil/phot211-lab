@@ -1,6 +1,6 @@
 # PHOT 211 sanal optik laboratuvarı
 
-Tarayıcıda çalışan 3B optik laboratuvarı. Beş masa: tek ve çift yarık, fiber zayıflaması, mercek grubu, Malus yasası, Brewster açısı.
+Tarayıcıda çalışan 3B optik laboratuvarı. Beş masa: tek ve çift yarık, fiber zayıflaması, mercek grubu, Malus yasası, Brewster açısı. Her masada deneyin amacı, adımları ve ölçüm tabloları var. Oyun modunda 15 görev bulunur.
 
 Site: https://sevinhalil.github.io/phot211-lab/
 
