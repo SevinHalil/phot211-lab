@@ -14,6 +14,7 @@ button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius
 button:hover{border-color:#8b9099}
 button[aria-pressed=true],button.main{background:var(--ink);border-color:var(--ink);color:#fff}
 button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid #2b6fff;outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -73,6 +74,7 @@ small{font-size:14px;color:var(--soft);display:block;margin-bottom:10px}
 svg text{font:13px Barlow,sans-serif;fill:#5a5f68}
 #stage.gog::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2aa3b318 45%,#0b556380 100%);pointer-events:none}
 .hud{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:6px;padding:6px 14px;min-height:40px;font-variant-numeric:tabular-nums}.hud span:last-child:not(#gClock){color:#ff9aa6}
+.parts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.parts>*{flex:1 1 150px;padding:9px 12px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.parts b{background:var(--ink);color:#fff}
 .play{background:var(--red);border-color:var(--red);color:#fff}.play span{color:#fff}
 .stars{display:inline-flex;gap:2px}.stars svg{width:20px;height:20px;fill:#d9dbdf}.stars .on{fill:#e09a00}
 .mis{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;margin-bottom:6px;padding:9px 12px}.mis span:last-child{color:var(--soft);font-size:14px}
@@ -717,7 +719,7 @@ const isAll = () => S.tab === 'all' || S.tab === 'game';
 const ctls = (t, f) => TB[t].ctl.filter(f).map(c => `<div class="ctl"><label for="c-${c.k}">${c.l}<output id="o-${c.k}"></output></label><div><button data-st="${c.k}:-1" aria-label="azalt">−</button><input type="range" id="c-${c.k}" min="${c.min}" max="${c.max}" step="${c.st}"><button data-st="${c.k}:1" aria-label="artır">+</button></div></div>`).join('');
 function panel() {
   nav(); if (Game.panel()) return sync(); const t = S.tab, all = t === 'all'; $('view').hidden = $('tabs').hidden = all;
-  if (all) { $('ttl').textContent = 'PHOT 211 sanal optik laboratuvarı'; $('sub').textContent = 'Bölüm II deneyleri, beş ayrı optik masa'; $('body').innerHTML = `<p>Bir masa seç, düzeneği kendin hizala, ölçümü al ve tabloyu doldur.</p><button class="card play" data-go="game"><b>Oyun modunu aç</b><span>15 görev: kur, ölç, yıldız topla</span></button><button class="card" data-a="video:0"><b>Videoyu izle</b><span>Beş düzeneğin adım adım sesli anlatımı, yaklaşık 5 dakika</span></button>` + IDS.map(i => `<button class="card" data-go="${i}"><b>${TB[i].nav.split(' ')[0]}. ${TB[i].title}</b><span>${AIM[i].a}</span></button>`).join('') + `<h2>Laboratuvarda gezinme</h2><p>Sürükle: etrafa bak. Tekerlek veya iki parmak: yaklaş. Çift tıkla: o parçaya yaklaş. Sağ tuşla sürükle: kaydır. W A S D: yürü. Optik parçaları tutup rayda kaydırabilir ya da döndürebilirsin.</p><p>Numune kalınlıkları, eksen kaçıklıkları ve hizalamalar her öğrencide farklı. Gerçek ölçüm gibi gürültü de var.</p><div class="row">${btn('Tüm deneyleri sıfırla', 'reset')}</div>`; return; }
+  if (all) { $('ttl').textContent = 'PHOT 211 sanal optik laboratuvarı'; $('sub').textContent = 'Bölüm II deneyleri, beş ayrı optik masa'; $('body').innerHTML = `<nav class="parts" aria-label="Bölümler"><a href="${VID}bolum1.html">Bölüm I: 2–4. deneyler</a><b aria-current="page">Bölüm II: 5–8. deneyler</b></nav><p>Bir masa seç, düzeneği kendin hizala, ölçümü al ve tabloyu doldur.</p><button class="card play" data-go="game"><b>Oyun modunu aç</b><span>15 görev: kur, ölç, yıldız topla</span></button><button class="card" data-a="video:0"><b>Videoyu izle</b><span>Beş düzeneğin adım adım sesli anlatımı, yaklaşık 5 dakika</span></button>` + IDS.map(i => `<button class="card" data-go="${i}"><b>${TB[i].nav.split(' ')[0]}. ${TB[i].title}</b><span>${AIM[i].a}</span></button>`).join('') + `<h2>Laboratuvarda gezinme</h2><p>Sürükle: etrafa bak. Tekerlek veya iki parmak: yaklaş. Çift tıkla: o parçaya yaklaş. Sağ tuşla sürükle: kaydır. W A S D: yürü. Optik parçaları tutup rayda kaydırabilir ya da döndürebilirsin.</p><p>Numune kalınlıkları, eksen kaçıklıkları ve hizalamalar her öğrencide farklı. Gerçek ölçüm gibi gürültü de var.</p><div class="row">${btn('Tüm deneyleri sıfırla', 'reset')}</div>`; return; }
   const s = S[t]; $('ttl').textContent = TB[t].title; $('sub').textContent = TB[t].sub;
   $('tabs').innerHTML = [['aim', 'Amaç'], ['set', 'Düzenek'], ['steps', 'Adımlar'], ['data', 'Tablolar']].map(([k, l]) => `<button data-pane="${k}" aria-pressed="${S.pane === k}">${l}</button>`).join('');
   const b = $('body');
